@@ -6,15 +6,9 @@
 #include "nn/FeedForwardBlock.h"
 
 
-
-
-
-
-
 class Tensor; 
 
 class TransformerBlock{
-
     public:
     TransformerBlock(size_t d_model, size_t num_heads, size_t d_ff);
     std::vector<std::shared_ptr<Tensor>> parameters() ;

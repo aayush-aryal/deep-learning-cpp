@@ -84,13 +84,10 @@ float Tensor::operator()(int r, int c) const{
 }
 
 
-size_t get_correct_index(std::vector<size_t>index, std::vector<size_t> strides){
-    size_t correct_index=0;
-    if (index.size()!=strides.size()){
-        return -1;
-    }
-    for (int i=0; i<index.size();i++){
-        correct_index+=strides[i]*index[i];
+size_t get_correct_index(const std::vector<size_t>& index, const std::vector<size_t>& strides) {
+    size_t correct_index = 0;
+    for (size_t i = 0; i < index.size(); i++) {
+        correct_index += strides[i] * index[i];
     }
     return correct_index;
 }
@@ -712,7 +709,19 @@ std::shared_ptr<Tensor> Tensor::matmul(std::shared_ptr<Tensor> other){
      // since to get correct index the size of idx and size of padded strides dont match we can append 0,0 so it matches
      // which would give us the top left of whichever matrix we are looking for then we can use that as an offset to get to the correct 2d matrix m,n spot
 
-     do{
+
+     //optimization code a*b=c
+
+        size_t a_row= this_strides_padded[target_length-2];
+        size_t a_col= this_strides_padded[target_length-1];
+
+        size_t b_row= other_strides_padded[target_length-2];
+        size_t b_col= other_strides_padded[target_length-1];
+
+        size_t c_row= res_tensor->strides_[target_length-2];
+        size_t c_col= res_tensor->strides_[target_length-1]; 
+     
+    do{
     
      std::vector<size_t> full_idx= idx;
      full_idx.insert(full_idx.end(),{0,0});
@@ -721,17 +730,32 @@ std::shared_ptr<Tensor> Tensor::matmul(std::shared_ptr<Tensor> other){
      int base_offset_other= get_correct_index(full_idx,other_strides_padded);
      int base_offset_res= get_correct_index(full_idx,res_tensor->strides_);
 
+        // for (int i=0; i<m; i++){
+        //     for (int j=0; j<n; j++){
+        //         float dotProduct=0.0f;
+        //         int row_strides_res=res_tensor->strides_[target_length-2];
+        //         int col_strides_res=res_tensor->strides_[target_length-1];
+        //         for (int kk=0; kk<p;kk++){
+        //            dotProduct+=this->data_[base_offset_this+i*this_strides_padded[target_length-2]+kk*this_strides_padded[target_length-1]]*other->data_[base_offset_other+kk*other_strides_padded[target_length-2]+j*other_strides_padded[target_length-1]];
+        //         }
+        //         res_tensor->data_[base_offset_res+i*row_strides_res+j*col_strides_res]=dotProduct;
+        //     }
+        // }
+
+        // trying to optimize matmul a*b=c
+
         for (int i=0; i<m; i++){
-            for (int j=0; j<n; j++){
-                float dotProduct=0.0f;
-                int row_strides_res=res_tensor->strides_[target_length-2];
-                int col_strides_res=res_tensor->strides_[target_length-1];
-                for (int kk=0; kk<p;kk++){
-                   dotProduct+=this->data_[base_offset_this+i*this_strides_padded[target_length-2]+kk*this_strides_padded[target_length-1]]*other->data_[base_offset_other+kk*other_strides_padded[target_length-2]+j*other_strides_padded[target_length-1]];
+            size_t start_row_A= base_offset_this+i*a_row;
+            size_t start_row_C= base_offset_res+i*c_row;
+            for (int kk=0; kk<p;kk++){
+                float a_val= this->data_[start_row_A+kk*a_col];
+                size_t start_row_B= base_offset_other+kk*b_row;
+                for (int j=0; j<n; j++){
+                    res_tensor->data_[start_row_C+j*c_col]+=a_val*other->data_[start_row_B+j*b_col];
                 }
-                res_tensor->data_[base_offset_res+i*row_strides_res+j*col_strides_res]=dotProduct;
             }
         }
+
      }while (increment_index(idx,broadcast_dim));
 
      // todo: connect backward node , squeeze dimensions if we extended it originally

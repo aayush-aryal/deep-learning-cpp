@@ -19,6 +19,7 @@ class Adam{
     Adam(std::vector<std::shared_ptr<Tensor>> tensors, float lr=1e-3f, float beta1=0.9f ,float beta2=0.999f,  float eps=1e-8f);
     void step();
     void zero_grad();
+    void set_lr(float lr) { lr_ = lr; }
 
     private:
         std::vector<std::shared_ptr<Tensor>> tensors_;

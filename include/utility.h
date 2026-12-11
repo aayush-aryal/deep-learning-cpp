@@ -2,6 +2,7 @@
 #include <memory>
 #include <functional>
 #include <vector>
+#include "Tokenizer.h"
 
 class Tensor;
 float accuracy(std::shared_ptr<Tensor> input, std::shared_ptr<Tensor> target);

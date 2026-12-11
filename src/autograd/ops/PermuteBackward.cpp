@@ -4,7 +4,7 @@
 
 
 bool increment_index(std::vector<size_t>& idx, const std::vector<size_t>& shape);
-size_t get_correct_index(std::vector<size_t> index, std::vector<size_t> strides);
+size_t get_correct_index(const std::vector<size_t>& index, const std::vector<size_t>& strides);
 std::vector<size_t> compute_strides_with_shape(std::vector<size_t> shape);
 
 

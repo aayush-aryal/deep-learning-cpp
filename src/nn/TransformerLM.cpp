@@ -46,8 +46,6 @@ std::vector<std::shared_ptr<Tensor>> TransformerLM::parameters(){
     params.insert(params.end(), p1.begin(), p1.end());
 
 
-
-
     for (size_t i=0; i<transformer_blocks_.size();i++){
         auto pb = transformer_blocks_[i].parameters();
         params.insert(params.end(),pb.begin(), pb.end());

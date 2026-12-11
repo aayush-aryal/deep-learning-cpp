@@ -16,8 +16,9 @@ PositionalEncoding::PositionalEncoding(size_t max_T,size_t d_model){
     
     pe_= pe;  
 
-    // loop through rows and cols 
-    // how does the pe work for sinusoidal ?
+    if (d_model_%2!=0){
+        throw std::invalid_argument("number of features per token must be even");
+    }
     for (size_t p=0; p<max_T_;p++){
         for (size_t i=0; i<d_model_/2; i++){
             float angle= static_cast<float>(p)/std::pow(10000.0f,static_cast<float>((2.0f*i)/d_model_));
@@ -36,10 +37,16 @@ std::shared_ptr<Tensor> PositionalEncoding::forward(std::shared_ptr<Tensor>x){
     size_t T= x->get_shape()[x->get_shape().size()-2];
     size_t D= x->get_shape()[x->get_shape().size()-1];
 
-    if (T!= max_T_ || D!= d_model_){
+    if (T> max_T_ || D!= d_model_){
         throw std::invalid_argument("shape of the tensor does not match");
     }
-    return x->add(pe_);
+
+    std::shared_ptr<Tensor> ids= std::make_shared<Tensor>(std::vector<size_t>{T});
+    for (size_t i=0; i<T;i++){
+        ids->get_data_ref()[i]=static_cast<float>(i);
+    }
+    auto rows = pe_->gather(ids);  
+    return x->add(rows);
    
 }
 

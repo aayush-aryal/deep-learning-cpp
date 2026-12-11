@@ -5,7 +5,7 @@
 
 // helper func might put in a utulities folder later
 bool increment_index(std::vector<size_t>& idx, const std::vector<size_t>& shape);
-size_t get_correct_index(std::vector<size_t> index, std::vector<size_t> strides);
+size_t get_correct_index(const std::vector<size_t>& index, const std::vector<size_t>& strides);
 std::vector<size_t> compute_strides_with_shape(std::vector<size_t> shape);
 
 
@@ -136,6 +136,15 @@ void MatmulBackward::apply(const std::vector<float>& incoming_grad){
     
     std::vector<size_t> idx(broadcast_dim.size(),0);
 
+    size_t a_row= padded_strides_shapeA[target_length-2];
+    size_t a_col= padded_strides_shapeA[target_length-1];
+
+    size_t b_row= padded_strides_shapeB[target_length-2];
+    size_t b_col= padded_strides_shapeB[target_length-1];
+
+    size_t c_row= res_strides[target_length-2];
+    size_t c_col= res_strides[target_length-1];
+
 
     do{
         std::vector<size_t> full_idx=idx;
@@ -161,15 +170,34 @@ void MatmulBackward::apply(const std::vector<float>& incoming_grad){
         }
 
         // gradB= transposeA * res 
-        for (int row=0; row<k;row++){
-            for (int col=0; col<n;col++){
-                float dotProduct=0.0;
-                for (int kk=0; kk<m;kk++){
-                    dotProduct+=dataA[flat_index_parentA+row*padded_strides_shapeA[target_length-1]+kk*padded_strides_shapeA[target_length-2]]*incoming_grad[flat_index_res+kk*res_strides[target_length-2]+col*res_strides[target_length-1]];
-                }
-                gradB[flat_index_parentB+row*padded_strides_shapeB[target_length-2]+col*padded_strides_shapeB[target_length-1]]+=dotProduct;
+
+        // for (int row=0; row<k;row++){
+        //     for (int col=0; col<n;col++){
+        //         float dotProduct=0.0;
+        //         for (int kk=0; kk<m;kk++){
+        //             dotProduct+=dataA[flat_index_parentA+row*padded_strides_shapeA[target_length-1]+kk*padded_strides_shapeA[target_length-2]]*incoming_grad[flat_index_res+kk*res_strides[target_length-2]+col*res_strides[target_length-1]];
+        //         }
+        //         gradB[flat_index_parentB+row*padded_strides_shapeB[target_length-2]+col*padded_strides_shapeB[target_length-1]]+=dotProduct;
+        //     }
+        // }  
+        
+        // trying to optimize this loop to become more cache friendly
+
+        for (size_t kk=0; kk<m; kk++){
+            size_t start_row_A= flat_index_parentA+kk*a_row;
+            size_t start_row_C= flat_index_res+kk*c_row;
+
+            for (size_t row=0; row<k; row++){
+                float a_val= dataA[start_row_A+row*a_col];
+                size_t start_row_gradB= flat_index_parentB+row*b_row;
+                    for (size_t col=0; col<n; col++){
+                    gradB[start_row_gradB+col*b_col]+=a_val*incoming_grad[start_row_C+col*c_col];
             }
-        }   
+            }
+        }
+        
+        
+
     }while(increment_index(idx,broadcast_dim));
 
 }
