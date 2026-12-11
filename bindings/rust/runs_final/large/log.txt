@@ -1,0 +1,714 @@
+data: input.txt  size: large  steps: 20000  params: 611777
+--- step 0 ---
+ROMEO:g3mQH3M:3Y3gu
+yQQ&.QI3y33XHyQsYM&yRK&33dWs3Q3jK3W-rQMyiKYQythQQyR333&PK:&3hoUvXvtP3GTYT3QEysd33.d3O3vMQY3YQ3yRYsQ33Q3MvC3Jv3X
+H33QQY3333TK3:3hd3y3yK.KYYQQQR3H3sPyJom3QYs33do:3y?QsWd3QY33yQ3yyQv33gssHs
+
+step 0  loss 5.5642
+   val loss 5.4192
+step 50  loss 3.2293
+step 100  loss 3.2046
+step 150  loss 2.7995
+step 200  loss 2.5713
+   val loss 2.5700
+step 250  loss 2.5289
+step 300  loss 2.3883
+step 350  loss 2.4681
+step 400  loss 2.3717
+   val loss 2.3313
+step 450  loss 2.3808
+step 500  loss 2.2571
+step 550  loss 2.2938
+step 600  loss 2.2198
+   val loss 2.2413
+step 650  loss 2.1042
+step 700  loss 2.1159
+step 750  loss 2.2009
+step 800  loss 2.0568
+   val loss 2.1782
+step 850  loss 2.1693
+step 900  loss 2.1238
+step 950  loss 2.0716
+--- step 1000 ---
+ROMEO:
+God be collo you
+
+Of we, it the will for death of mere revioorthald
+On I to with am spelfire hat mer;
+Then with hat lood ven
+That shall keall cy what slean in my to mem dion wheree of dreays therem, 
+
+step 1000  loss 1.9870
+   val loss 2.1043
+step 1050  loss 2.0312
+step 1100  loss 2.0905
+step 1150  loss 2.0184
+step 1200  loss 1.8741
+   val loss 2.0614
+step 1250  loss 1.8967
+step 1300  loss 1.9045
+step 1350  loss 1.9416
+step 1400  loss 1.8745
+   val loss 2.0204
+step 1450  loss 1.9011
+step 1500  loss 1.8886
+step 1550  loss 1.9854
+step 1600  loss 1.7934
+   val loss 1.9858
+step 1650  loss 1.9765
+step 1700  loss 1.8531
+step 1750  loss 1.8486
+step 1800  loss 1.9382
+   val loss 1.9558
+step 1850  loss 1.8620
+step 1900  loss 1.8492
+step 1950  loss 1.7826
+--- step 2000 ---
+ROMEO:
+Are am be to you
+And your your Would doth in man
+filts piutiontend King apploster it.
+
+LAUET:
+As inelot they stold, hought sI canish begh,
+And you all meep heresser of heir,
+and the securevous forths
+
+step 2000  loss 1.9430
+   val loss 1.9401
+step 2050  loss 1.8854
+step 2100  loss 1.8221
+step 2150  loss 1.7532
+step 2200  loss 1.7994
+   val loss 1.9063
+step 2250  loss 1.7449
+step 2300  loss 1.7061
+step 2350  loss 1.8911
+step 2400  loss 1.8198
+   val loss 1.9709
+step 2450  loss 1.7887
+step 2500  loss 1.7037
+step 2550  loss 1.7968
+step 2600  loss 1.7810
+   val loss 1.8837
+step 2650  loss 1.7938
+step 2700  loss 1.7253
+step 2750  loss 1.7477
+step 2800  loss 1.7262
+   val loss 1.8681
+step 2850  loss 1.7365
+step 2900  loss 1.8467
+step 2950  loss 1.7400
+--- step 3000 ---
+ROMEO:
+Dread head, 'with me what you have Mantire bream
+Where onhour will Kind and with and perfuling
+The villanies rime night honone bear fear.
+
+DUKE OVENTETER:
+And nrett one even whithed these your forthe
+
+step 3000  loss 1.5776
+   val loss 1.9212
+step 3050  loss 1.7163
+step 3100  loss 1.8482
+step 3150  loss 1.7046
+step 3200  loss 1.6615
+   val loss 1.8868
+step 3250  loss 1.7091
+step 3300  loss 1.6990
+step 3350  loss 1.7475
+step 3400  loss 1.6137
+   val loss 1.8306
+step 3450  loss 1.5374
+step 3500  loss 1.5986
+step 3550  loss 1.5028
+step 3600  loss 1.8340
+   val loss 1.8242
+step 3650  loss 1.7111
+step 3700  loss 1.7683
+step 3750  loss 1.6356
+step 3800  loss 1.7654
+   val loss 1.8575
+step 3850  loss 1.5337
+step 3900  loss 1.6880
+step 3950  loss 1.6344
+--- step 4000 ---
+ROMEO:
+Are all senuate.
+
+LEORD PRY VOLAUMB:
+Doke me, but me; but, they go alone stir: the, sir, you far of or coremity.
+
+KING EDWARD IV:
+See him here you, good on not whose stand,
+At not for guilving good t
+
+step 4000  loss 1.5114
+   val loss 1.7722
+step 4050  loss 1.6751
+step 4100  loss 1.7420
+step 4150  loss 1.6176
+step 4200  loss 1.6181
+   val loss 1.7783
+step 4250  loss 1.5361
+step 4300  loss 1.5721
+step 4350  loss 1.6547
+step 4400  loss 1.7870
+   val loss 1.8122
+step 4450  loss 1.7736
+step 4500  loss 1.7658
+step 4550  loss 1.6584
+step 4600  loss 1.6707
+   val loss 1.7552
+step 4650  loss 1.6172
+step 4700  loss 1.5010
+step 4750  loss 1.6934
+step 4800  loss 1.5663
+   val loss 1.7435
+step 4850  loss 1.5677
+step 4900  loss 1.6510
+step 4950  loss 1.5279
+--- step 5000 ---
+ROMEO:
+For I have tault I have of my lave a forged the as is help.
+
+Lest GLOUCESTER:
+What some it, an the tongue duke,
+For my coull
+In not fair all thy wife the pardons to my good but to for honey?
+No, ther
+
+step 5000  loss 1.6395
+   val loss 1.7806
+step 5050  loss 1.7256
+step 5100  loss 1.6023
+step 5150  loss 1.5683
+step 5200  loss 1.5414
+   val loss 1.7344
+step 5250  loss 1.5204
+step 5300  loss 1.6544
+step 5350  loss 1.6529
+step 5400  loss 1.6023
+   val loss 1.8013
+step 5450  loss 1.5943
+step 5500  loss 1.5146
+step 5550  loss 1.6621
+step 5600  loss 1.4551
+   val loss 1.7544
+step 5650  loss 1.5132
+step 5700  loss 1.6957
+step 5750  loss 1.5345
+step 5800  loss 1.5909
+   val loss 1.7726
+step 5850  loss 1.4986
+step 5900  loss 1.5625
+step 5950  loss 1.5970
+--- step 6000 ---
+ROMEO:
+As man blame
+to Gaunts and, the word heaven that
+complants to young in I spender all parity,
+And never blook, what her been 'twas that piecess
+wet about of me.
+Whose stand:
+Ay, think her further, tho
+
+step 6000  loss 1.5130
+   val loss 1.7559
+step 6050  loss 1.6126
+step 6100  loss 1.5096
+step 6150  loss 1.5114
+step 6200  loss 1.6070
+   val loss 1.7587
+step 6250  loss 1.4109
+step 6300  loss 1.5242
+step 6350  loss 1.6886
+step 6400  loss 1.5343
+   val loss 1.7527
+step 6450  loss 1.6344
+step 6500  loss 1.5696
+step 6550  loss 1.5866
+step 6600  loss 1.5455
+   val loss 1.7355
+step 6650  loss 1.5528
+step 6700  loss 1.5617
+step 6750  loss 1.5876
+step 6800  loss 1.4949
+   val loss 1.7218
+step 6850  loss 1.5511
+step 6900  loss 1.4029
+step 6950  loss 1.5453
+--- step 7000 ---
+ROMEO:
+For I have tave I make and loss
+You do not done and upon your word I had rensly.
+
+GLOUCESTER:
+And great poor sugh make a thide come fear amender will post.
+
+DUKE VINCENTIO:
+Come, sir, as it, that wel
+
+step 7000  loss 1.6433
+   val loss 1.7361
+step 7050  loss 1.5066
+step 7100  loss 1.6527
+step 7150  loss 1.5623
+step 7200  loss 1.5685
+   val loss 1.7303
+step 7250  loss 1.4383
+step 7300  loss 1.5157
+step 7350  loss 1.5506
+step 7400  loss 1.5852
+   val loss 1.7006
+step 7450  loss 1.5459
+step 7500  loss 1.5320
+step 7550  loss 1.5425
+step 7600  loss 1.5123
+   val loss 1.7285
+step 7650  loss 1.4476
+step 7700  loss 1.4944
+step 7750  loss 1.4643
+step 7800  loss 1.5180
+   val loss 1.7262
+step 7850  loss 1.5358
+step 7900  loss 1.5563
+step 7950  loss 1.6124
+--- step 8000 ---
+ROMEO:
+Come of them
+witcher your wisge with greed and mark us of the words
+Shall soons, and she would see thee
+lest to heelp.
+
+EXETER:
+Now had hath sever, but my bloody speakful them much looks,
+to the trit
+
+step 8000  loss 1.4617
+   val loss 1.6677
+step 8050  loss 1.4845
+step 8100  loss 1.5278
+step 8150  loss 1.4942
+step 8200  loss 1.4688
+   val loss 1.6741
+step 8250  loss 1.5432
+step 8300  loss 1.5811
+step 8350  loss 1.3967
+step 8400  loss 1.5045
+   val loss 1.6939
+step 8450  loss 1.5164
+step 8500  loss 1.5939
+step 8550  loss 1.5130
+step 8600  loss 1.5229
+   val loss 1.6946
+step 8650  loss 1.4943
+step 8700  loss 1.3117
+step 8750  loss 1.4247
+step 8800  loss 1.5286
+   val loss 1.7000
+step 8850  loss 1.4002
+step 8900  loss 1.5120
+step 8950  loss 1.4312
+--- step 9000 ---
+ROMEO:
+Come, good vault
+And wantisate as handons in me.
+
+ISABELLA:
+Now, be man blood word, or sit; and and men simple:
+Give the thick consent of her by you.
+
+KING RICHARD III:
+Come you, sir: at husband, tho
+
+step 9000  loss 1.5228
+   val loss 1.7111
+step 9050  loss 1.4630
+step 9100  loss 1.5216
+step 9150  loss 1.4709
+step 9200  loss 1.6233
+   val loss 1.7129
+step 9250  loss 1.4416
+step 9300  loss 1.6336
+step 9350  loss 1.4012
+step 9400  loss 1.4469
+   val loss 1.6563
+step 9450  loss 1.4548
+step 9500  loss 1.4420
+step 9550  loss 1.4347
+step 9600  loss 1.4803
+   val loss 1.6658
+step 9650  loss 1.5590
+step 9700  loss 1.4483
+step 9750  loss 1.4935
+step 9800  loss 1.4511
+   val loss 1.6986
+step 9850  loss 1.4385
+step 9900  loss 1.4695
+step 9950  loss 1.3400
+--- step 10000 ---
+ROMEO:
+Come of them
+to George and know with forst and manife:
+Sir, my lord kind therein and newserve:
+The wing so with her grace, say and fear,
+And thy wicking so harks to now his brother morest your fortun
+
+step 10000  loss 1.4846
+   val loss 1.7088
+step 10050  loss 1.4596
+step 10100  loss 1.4939
+step 10150  loss 1.4573
+step 10200  loss 1.3665
+   val loss 1.5971
+step 10250  loss 1.5629
+step 10300  loss 1.4190
+step 10350  loss 1.4880
+step 10400  loss 1.4592
+   val loss 1.6120
+step 10450  loss 1.4771
+step 10500  loss 1.3915
+step 10550  loss 1.4092
+step 10600  loss 1.4801
+   val loss 1.6447
+step 10650  loss 1.4270
+step 10700  loss 1.4949
+step 10750  loss 1.4594
+step 10800  loss 1.4336
+   val loss 1.6517
+step 10850  loss 1.3935
+step 10900  loss 1.6451
+step 10950  loss 1.4862
+--- step 11000 ---
+ROMEO:
+Come of their opacinbury, your as ill this confiding;
+But upon the and I some to bear in with all cried slave, on there honoand of head,
+And thy widow's mean sovereign-day:
+As then oractions that tho
+
+step 11000  loss 1.4019
+   val loss 1.7151
+step 11050  loss 1.4716
+step 11100  loss 1.4834
+step 11150  loss 1.4777
+step 11200  loss 1.3749
+   val loss 1.6438
+step 11250  loss 1.4694
+step 11300  loss 1.4857
+step 11350  loss 1.2941
+step 11400  loss 1.4793
+   val loss 1.7092
+step 11450  loss 1.3818
+step 11500  loss 1.5672
+step 11550  loss 1.3979
+step 11600  loss 1.5373
+   val loss 1.6957
+step 11650  loss 1.4254
+step 11700  loss 1.4301
+step 11750  loss 1.4144
+step 11800  loss 1.4675
+   val loss 1.6801
+step 11850  loss 1.4091
+step 11900  loss 1.5058
+step 11950  loss 1.3808
+--- step 12000 ---
+ROMEO:
+Come slander you are your wisdoms,
+And stands burthether wouldst had enclinened,
+And she would see while of those land,
+From it not fair and sexcurchioland
+In my stands but at our enjoipintled from t
+
+step 12000  loss 1.4311
+   val loss 1.6388
+step 12050  loss 1.3403
+step 12100  loss 1.5415
+step 12150  loss 1.4127
+step 12200  loss 1.5157
+   val loss 1.6268
+step 12250  loss 1.4133
+step 12300  loss 1.3738
+step 12350  loss 1.4076
+step 12400  loss 1.5135
+   val loss 1.6498
+step 12450  loss 1.4769
+step 12500  loss 1.5101
+step 12550  loss 1.4444
+step 12600  loss 1.3531
+   val loss 1.6186
+step 12650  loss 1.3344
+step 12700  loss 1.3854
+step 12750  loss 1.5217
+step 12800  loss 1.3562
+   val loss 1.6340
+step 12850  loss 1.4028
+step 12900  loss 1.4018
+step 12950  loss 1.3812
+--- step 13000 ---
+ROMEO:
+For I have tave I make a hunger
+You bends in men their mistress for mind to this bed.
+
+KING RICHARD III:
+Petruchio, hope wheen comfort that so.'
+What she news! why, my good but soul shark you:
+How no
+
+step 13000  loss 1.3298
+   val loss 1.6434
+step 13050  loss 1.3803
+step 13100  loss 1.3183
+step 13150  loss 1.4383
+step 13200  loss 1.3489
+   val loss 1.6222
+step 13250  loss 1.2482
+step 13300  loss 1.4303
+step 13350  loss 1.5165
+step 13400  loss 1.4273
+   val loss 1.5946
+step 13450  loss 1.4459
+step 13500  loss 1.4279
+step 13550  loss 1.4729
+step 13600  loss 1.2908
+   val loss 1.7161
+step 13650  loss 1.3555
+step 13700  loss 1.4078
+step 13750  loss 1.3943
+step 13800  loss 1.4105
+   val loss 1.6018
+step 13850  loss 1.5294
+step 13900  loss 1.3415
+step 13950  loss 1.4463
+--- step 14000 ---
+ROMEO:
+Ay, and these, pain at allowell
+You cannot blood to the king, when I had prove.
+
+CLAUDIO:
+What saw your life, that believe take promised and sex will prince but,
+That we speak our defent husband,
+Unt
+
+step 14000  loss 1.4164
+   val loss 1.6198
+step 14050  loss 1.3386
+step 14100  loss 1.4005
+step 14150  loss 1.3660
+step 14200  loss 1.3953
+   val loss 1.6092
+step 14250  loss 1.5189
+step 14300  loss 1.4182
+step 14350  loss 1.4068
+step 14400  loss 1.4029
+   val loss 1.6186
+step 14450  loss 1.3879
+step 14500  loss 1.4822
+step 14550  loss 1.3800
+step 14600  loss 1.3638
+   val loss 1.5939
+step 14650  loss 1.2835
+step 14700  loss 1.5118
+step 14750  loss 1.3838
+step 14800  loss 1.3981
+   val loss 1.5596
+step 14850  loss 1.4063
+step 14900  loss 1.3677
+step 14950  loss 1.3817
+--- step 15000 ---
+ROMEO:
+Ay, and thou
+you are we'll, the word: profame he
+that heaven, when I had rest till the news.
+
+AUFIDIUS:
+No, not in his best 'pardon came and seway and mine
+The wish mother.
+
+Second Keeper:
+Why he, lo
+
+step 15000  loss 1.3456
+   val loss 1.6551
+step 15050  loss 1.4216
+step 15100  loss 1.4047
+step 15150  loss 1.2660
+step 15200  loss 1.3900
+   val loss 1.6483
+step 15250  loss 1.2187
+step 15300  loss 1.3930
+step 15350  loss 1.3564
+step 15400  loss 1.4989
+   val loss 1.6046
+step 15450  loss 1.4756
+step 15500  loss 1.3270
+step 15550  loss 1.3410
+step 15600  loss 1.3317
+   val loss 1.5926
+step 15650  loss 1.4004
+step 15700  loss 1.4411
+step 15750  loss 1.3929
+step 15800  loss 1.4625
+   val loss 1.5443
+step 15850  loss 1.3405
+step 15900  loss 1.2411
+step 15950  loss 1.4117
+--- step 16000 ---
+ROMEO:
+Come, give unwise of your witness,
+And stands commanded out, my kind,
+Fall to the first it, and be the confusion and the thoe first call all thy widower.
+
+BONA:
+Justice his crown, and curst?
+
+CLAUDIO
+
+step 16000  loss 1.3514
+   val loss 1.5498
+step 16050  loss 1.4496
+step 16100  loss 1.3077
+step 16150  loss 1.3211
+step 16200  loss 1.3757
+   val loss 1.5877
+step 16250  loss 1.4683
+step 16300  loss 1.3639
+step 16350  loss 1.2947
+step 16400  loss 1.2519
+   val loss 1.5963
+step 16450  loss 1.3447
+step 16500  loss 1.3635
+step 16550  loss 1.4697
+step 16600  loss 1.4025
+   val loss 1.5541
+step 16650  loss 1.2756
+step 16700  loss 1.3140
+step 16750  loss 1.3322
+step 16800  loss 1.4370
+   val loss 1.6057
+step 16850  loss 1.3724
+step 16900  loss 1.3262
+step 16950  loss 1.4274
+--- step 17000 ---
+ROMEO:
+By name of way, Camillo sly to Prince Rome,
+That we will unto your air and nothing speak'st,
+Before my countryct and the who
+be power it be so your grace, and my state.
+
+MENENIUS:
+Good wilters but it
+
+step 17000  loss 1.4993
+   val loss 1.5981
+step 17050  loss 1.3606
+step 17100  loss 1.3156
+step 17150  loss 1.4325
+step 17200  loss 1.4447
+   val loss 1.6446
+step 17250  loss 1.2588
+step 17300  loss 1.4577
+step 17350  loss 1.3404
+step 17400  loss 1.2728
+   val loss 1.5505
+step 17450  loss 1.4567
+step 17500  loss 1.3205
+step 17550  loss 1.1771
+step 17600  loss 1.3657
+   val loss 1.5800
+step 17650  loss 1.2998
+step 17700  loss 1.3742
+step 17750  loss 1.2704
+step 17800  loss 1.4356
+   val loss 1.5416
+step 17850  loss 1.2649
+step 17900  loss 1.4664
+step 17950  loss 1.3863
+--- step 18000 ---
+ROMEO:
+But I have taunt and we pluck, I'll desire great that he would not all absolved.
+
+GLOUCESTER:
+As marry, my right and the vered:
+My heart and sexcupation of lettle?
+
+KING RICHARD II:
+They dust despite
+
+step 18000  loss 1.2656
+   val loss 1.6353
+step 18050  loss 1.4185
+step 18100  loss 1.3185
+step 18150  loss 1.3585
+step 18200  loss 1.3928
+   val loss 1.5666
+step 18250  loss 1.3914
+step 18300  loss 1.4533
+step 18350  loss 1.3885
+step 18400  loss 1.2871
+   val loss 1.5488
+step 18450  loss 1.3943
+step 18500  loss 1.3748
+step 18550  loss 1.2913
+step 18600  loss 1.4124
+   val loss 1.5873
+step 18650  loss 1.3960
+step 18700  loss 1.4170
+step 18750  loss 1.3936
+step 18800  loss 1.2949
+   val loss 1.6168
+step 18850  loss 1.4552
+step 18900  loss 1.5153
+step 18950  loss 1.3698
+--- step 19000 ---
+ROMEO:
+But affair, 'tis a jave of my lave,
+Being makes and undertaked. Go, let live:
+When the news had been other with her grace;
+Madam, sir, my good with him.
+
+LADY CAPULET:
+I speak not dog by itself to it
+
+step 19000  loss 1.4873
+   val loss 1.5692
+step 19050  loss 1.3309
+step 19100  loss 1.3205
+step 19150  loss 1.3022
+step 19200  loss 1.2833
+   val loss 1.5815
+step 19250  loss 1.2850
+step 19300  loss 1.4547
+step 19350  loss 1.2725
+step 19400  loss 1.2674
+   val loss 1.5854
+step 19450  loss 1.3013
+step 19500  loss 1.3822
+step 19550  loss 1.3486
+step 19600  loss 1.3531
+   val loss 1.6031
+step 19650  loss 1.3557
+step 19700  loss 1.2846
+step 19750  loss 1.4064
+step 19800  loss 1.3692
+   val loss 1.6085
+step 19850  loss 1.3811
+step 19900  loss 1.2888
+step 19950  loss 1.4097
+--- step 20000 ---
+ROMEO:
+But I have tave I lie?
+
+LEONTES:
+Pompey, but more.
+
+Second Murderer:
+I am thousand still with admired shall heard
+Of the verced men be placed away and mine enough.
+
+KING RICHARD II:
+They duty, cousin
+
+final val loss (50 batches): 1.6017
+done: 10302.0 s training, 0.515 s/step

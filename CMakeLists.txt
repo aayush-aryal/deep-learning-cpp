@@ -38,11 +38,13 @@ add_executable(run_engine
                 src/nn/FeedForwardBlock.cpp
                 src/nn/TransformerBlock.cpp
                 src/nn/TransformerLM.cpp
+                src/Generate.cpp
                 src/Adam.cpp
                 src/Dataloader.cpp
                 src/Tokenizer.cpp
                 src/TextDataset.cpp
                 src/utility.cpp
+                src/Checkpoint.cpp
                 src/capi.cpp
                 )
 
@@ -63,6 +65,37 @@ src/capi.cpp
 src/Tensor.cpp 
 src/autograd/ops/AddBackward.cpp 
 src/autograd/ops/MatmulBackward.cpp
+src/autograd/ops/ReluBackward.cpp
+    src/autograd/ops/MSEBackward.cpp
+    src/autograd/ops/Softmax.cpp
+    src/autograd/ops/ExpBackward.cpp
+    src/autograd/ops/LogBackward.cpp
+    src/autograd/ops/NegateBackward.cpp
+    src/autograd/ops/ReciprocalBackward.cpp
+    src/autograd/ops/SqrtBackward.cpp
+    src/autograd/ops/MultiplyBackward.cpp
+    src/autograd/ops/AxisSumBackward.cpp
+    src/autograd/ops/PermuteBackward.cpp
+    src/autograd/ops/ReshapeBackward.cpp
+    src/autograd/ops/GatherBackward.cpp
+    src/SGD.cpp
+    src/nn/Linear.cpp
+    src/nn/Relu.cpp
+    src/nn/Sequential.cpp
+    src/nn/MultiHeadAttention.cpp
+    src/nn/LayerNorm.cpp
+    src/nn/Embedding.cpp
+    src/nn/PositionalEncoding.cpp
+    src/nn/FeedForwardBlock.cpp
+    src/nn/TransformerBlock.cpp
+    src/nn/TransformerLM.cpp
+    src/Adam.cpp
+    src/Dataloader.cpp
+    src/Tokenizer.cpp
+    src/TextDataset.cpp
+    src/Checkpoint.cpp
+    src/Generate.cpp
+    src/utility.cpp
 )
 target_include_directories(dl_capi PUBLIC include)
 target_compile_options(dl_capi PRIVATE -fno-sanitize=address)

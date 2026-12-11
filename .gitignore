@@ -26,3 +26,10 @@ run_engine
 
 #Rust 
 /bindings/rust/target/
+/bindings/rust/runs
+
+/bindings/rust/train_20k.log
+/bindings/rust/model_rust.bindings
+/bindings/rust/loss_rust.bindings
+
+.venv

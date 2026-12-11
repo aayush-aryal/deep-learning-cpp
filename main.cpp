@@ -13,15 +13,78 @@
 #include "nn/FeedForwardBlock.h"
 #include "nn/TransformerBlock.h"
 #include "nn/TransformerLM.h"
+#include "Generate.h"
 #include "Adam.h"
 #include "Tokenizer.h"
 #include "vector"
 #include "Dataloader.h"
 #include "TextDataset.h"
+#include "Checkpoint.h"
 #include "utility.h"
+#include <fstream>
+#include "Generate.h"
 
-int main() {
+int main(int argc, char** argv) {
+
     std::cout << "Engine starting..." << std::endl;
+
+    std::string mode = (argc > 1) ? argv[1] : "test";
+
+    if (mode == "train") {
+        TextDataset data(read_file("input.txt"));
+        const auto& tok = data.tokenizer();
+        ModelConfig cfg{static_cast<size_t>(tok.vocab_size()), 64, 4, 256, 3, 32};
+        TransformerLM model(cfg.vocab_size, cfg.d_model, cfg.num_heads,
+                            cfg.d_ff, cfg.num_layers, cfg.max_T);
+        Adam opt(model.parameters(), 1e-3f);
+
+        const size_t B = 16, T = cfg.max_T;
+        const size_t steps = (argc > 2) ? std::stoul(argv[2]) : 10000;
+
+        std::ofstream csv("loss.csv");
+        csv << "step,loss\n";
+        auto start = std::chrono::steady_clock::now();
+
+        for (size_t i = 0; i < steps; i++) {
+            auto [x, y] = data.get_batch(B, T, true);
+            auto logits = model.forward(x);
+            auto loss = cross_entropy(logits, y);
+            loss->backward();
+            opt.step();
+            opt.zero_grad();
+
+            float l = loss->get_data()[0];
+            csv << i << "," << l << "\n";
+            if (i % 50 == 0) std::cout << "step " << i << "  loss " << l << std::endl;
+
+            if (i % 200 == 0) {
+                auto [vx, vy] = data.get_batch(B, T, false);
+                auto vloss = cross_entropy(model.forward(vx), vy);
+                std::cout << "   val loss " << vloss->get_data()[0] << std::endl;
+            }
+            if (i % 1000 == 0 && i > 0) {
+                save_checkpoint("model.bin", model, cfg, tok);
+                std::cout << "--- step " << i << " ---\n"
+                          << generate(model, tok, "ROMEO:", 200, T, 0.8f) << "\n" << std::endl;
+            }
+        }
+        save_checkpoint("model.bin", model, cfg, tok);
+        double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+        std::cout << "done: " << secs << " s total, " << secs / steps << " s/step" << std::endl;
+        return 0;
+    }
+
+    if (mode == "generate") {
+        ModelConfig cfg;
+        std::string vocab;
+        auto model = load_checkpoint("model.bin", cfg, vocab);
+        Tokenizer tok(vocab);
+        std::string prompt = (argc > 2) ? argv[2] : "ROMEO:";
+        for (float t : {0.2f, 0.8f, 1.0f})
+            std::cout << "--- temp " << t << " ---\n"
+                      << generate(*model, tok, prompt, 300, cfg.max_T, t) << "\n\n";
+        return 0;
+    }
 
     {
         auto t1 = std::make_shared<Tensor>(std::vector<size_t>{2,2,3});
@@ -855,29 +918,78 @@ for (size_t b = 0; b < 2; b++) {
 }
 }
 
+// {
+//     std::cout<< "Training loop" << std::endl;
+//     TextDataset data(read_file("input.txt"));
+//     const auto& tok = data.tokenizer();
+//     TransformerLM model(tok.vocab_size(),32,2,128,2,32);
+//     Adam opt(model.parameters());
+//     size_t B= 16;
+//     size_t T=32;
+//     auto start = std::chrono::steady_clock::now();
+//     for (size_t i=0 ; i<20; i++){
+//         auto [x,y]= data.get_batch(B,T,true);
+//         auto logits= model.forward(x);
+//         auto loss= cross_entropy(logits,y);
+//         loss->backward();
+//         opt.step();
+//         opt.zero_grad();
+//         std::cout << "step " << i << "  loss " << loss->get_data()[0] << std::endl;
+//     }
+//      double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+//     std::cout << secs / 20 << " s/step" << std::endl;
+
+// }
 {
-    std::cout<< "Training loop" << std::endl;
+    std::cout << "Generate test" << std::endl;
     TextDataset data(read_file("input.txt"));
     const auto& tok = data.tokenizer();
-    TransformerLM model(tok.vocab_size(),32,2,128,2,32);
-    Adam opt(model.parameters());
+    const size_t T = 32;
+    TransformerLM model(tok.vocab_size(), 32, 2, 128, 2, T);
+
+    std::cout << generate(model, tok, "ROMEO:", 100, T, 0.8f) << std::endl;
+}
+
+{
+    std::cout<< "Model training and output" << std::endl;
+
+    size_t step_size= 2000;
     size_t B= 16;
-    size_t T=32;
+    size_t T= 32;
+    
+    // get the data
+    TextDataset data(read_file("input.txt"));
+    const auto& tok= data.tokenizer();
+    TransformerLM model(tok.vocab_size(),32,4,256,4,32);
+    Adam opt(model.parameters());
+
     auto start = std::chrono::steady_clock::now();
-    for (size_t i=0 ; i<20; i++){
+    // start training 
+    for(size_t i=1; i<=step_size; i++){
         auto [x,y]= data.get_batch(B,T,true);
         auto logits= model.forward(x);
         auto loss= cross_entropy(logits,y);
         loss->backward();
         opt.step();
         opt.zero_grad();
-        std::cout << "step " << i << "  loss " << loss->get_data()[0] << std::endl;
+
+        float l = loss->get_data()[0];
+        if (i % 50 == 0) std::cout << "step " << i << "  loss " << l << std::endl;
+        if (i % 200 == 0) {
+                auto [vx, vy] = data.get_batch(B, T, false);
+                auto vloss = cross_entropy(model.forward(vx), vy);
+                std::cout << "   val loss " << vloss->get_data()[0] << std::endl;
+            }
+        if (i == step_size / 2 || i == step_size)
+                std::cout << "--- step " << i << " ---\n"
+                          << generate(model, tok, "ROMEO:", 200, T, 0.8f) << "\n" << std::endl;
     }
-     double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
-    std::cout << secs / 20 << " s/step" << std::endl;
+    double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+        std::cout << secs << " s total, " << secs / step_size << " s/step" << std::endl;
+        return 0;
 
+    
 }
-
 
 }      
 

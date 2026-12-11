@@ -1,0 +1,698 @@
+data: input.txt  size: small  steps: 20000  params: 29697
+--- step 0 ---
+ROMEO:mDjbW;SOAc,cr
+zcc&;ZW?sI?ZZwOjcc,jcZ&OOcciGTOcbOc?iZZocTbcwicccwcWON&WOM&GccclcljZ?OcccOcZujcOO?c?WMjbccIccOrccjcW?ZOZjW?WjUc
+OO?ZccOOAOcb?OOccOzOwZ;ZccbZcc?SOfZzZdcIcceWMccb?oWZgccOccOMycOzwcjKOcfiOj
+
+step 0  loss 5.5742
+   val loss 5.5590
+step 50  loss 3.7455
+step 100  loss 3.4241
+step 150  loss 3.1854
+step 200  loss 3.2036
+   val loss 3.1420
+step 250  loss 3.0580
+step 300  loss 2.7010
+step 350  loss 2.6603
+step 400  loss 2.6660
+   val loss 2.5954
+step 450  loss 2.5808
+step 500  loss 2.4831
+step 550  loss 2.5116
+step 600  loss 2.4284
+   val loss 2.4253
+step 650  loss 2.3583
+step 700  loss 2.3771
+step 750  loss 2.3692
+step 800  loss 2.2233
+   val loss 2.3673
+step 850  loss 2.3716
+step 900  loss 2.3284
+step 950  loss 2.2953
+--- step 1000 ---
+ROMEO:
+Bus and sast you and yooult the win cheer illd matchir onssed't eaich f brorthoum inef ontor dar lerd,
+And wis shand thamim,
+He onom cee alll.
+git Boned me cends to llol to avedene mim yosws, benst t
+
+step 1000  loss 2.1922
+   val loss 2.2868
+step 1050  loss 2.2212
+step 1100  loss 2.2998
+step 1150  loss 2.2387
+step 1200  loss 2.1825
+   val loss 2.2325
+step 1250  loss 2.1757
+step 1300  loss 2.0643
+step 1350  loss 2.1489
+step 1400  loss 2.2011
+   val loss 2.2076
+step 1450  loss 2.1659
+step 1500  loss 2.2078
+step 1550  loss 2.1938
+step 1600  loss 2.0935
+   val loss 2.1984
+step 1650  loss 2.1425
+step 1700  loss 2.1555
+step 1750  loss 2.1525
+step 1800  loss 2.2430
+   val loss 2.1560
+step 1850  loss 2.1279
+step 1900  loss 2.1190
+step 1950  loss 2.0139
+--- step 2000 ---
+ROMEO:
+And and sast
+y sach ave siven, Gurcbe thing the as it,
+Sowish will I lcall'd ston here ply:
+Cearan wher soden. Pight wh; whi$ d nour be han?
+May you rnot panches the to dow aur thing,
+Awictt wherell.
+
+step 2000  loss 2.2061
+   val loss 2.1255
+step 2050  loss 2.1328
+step 2100  loss 2.1220
+step 2150  loss 1.9890
+step 2200  loss 2.0167
+   val loss 2.0963
+step 2250  loss 2.0184
+step 2300  loss 1.9799
+step 2350  loss 2.0644
+step 2400  loss 2.0089
+   val loss 2.1112
+step 2450  loss 1.9769
+step 2500  loss 1.9348
+step 2550  loss 2.0189
+step 2600  loss 1.9957
+   val loss 2.0899
+step 2650  loss 1.9884
+step 2700  loss 1.9190
+step 2750  loss 1.9773
+step 2800  loss 1.9123
+   val loss 2.0476
+step 2850  loss 1.9572
+step 2900  loss 2.0640
+step 2950  loss 1.9731
+--- step 3000 ---
+ROMEO:
+For Pecen?
+S you and you horthe with contering of inst ontrours.
+
+CAMIL:
+Oe with all of how fich her'd and with fan it a which and feand all thy what sill all lrips not etinct,
+This shaullst the to t
+
+step 3000  loss 1.8230
+   val loss 2.1028
+step 3050  loss 1.9941
+step 3100  loss 2.0732
+step 3150  loss 1.8952
+step 3200  loss 1.9101
+   val loss 2.0735
+step 3250  loss 1.9457
+step 3300  loss 1.9496
+step 3350  loss 2.0075
+step 3400  loss 1.7901
+   val loss 2.0274
+step 3450  loss 1.7780
+step 3500  loss 1.8402
+step 3550  loss 1.8173
+step 3600  loss 2.0406
+   val loss 2.0293
+step 3650  loss 1.9938
+step 3700  loss 1.9429
+step 3750  loss 1.9013
+step 3800  loss 1.9625
+   val loss 2.0390
+step 3850  loss 1.8060
+step 3900  loss 1.9755
+step 3950  loss 1.8602
+--- step 4000 ---
+ROMEO:
+Come madfers
+wit Kin will with I'll have comk:
+Pather his tis wind I knambots, the rephinken fat-mer on reetorth,
+I hop hono hand shall lall sey will son,
+And my starke dot.
+O must minds fuser ford t
+
+step 4000  loss 1.8085
+   val loss 2.0190
+step 4050  loss 1.8939
+step 4100  loss 1.9786
+step 4150  loss 1.9364
+step 4200  loss 1.8496
+   val loss 1.9816
+step 4250  loss 1.8182
+step 4300  loss 1.8367
+step 4350  loss 1.8448
+step 4400  loss 2.0171
+   val loss 1.9863
+step 4450  loss 2.0184
+step 4500  loss 2.0560
+step 4550  loss 1.9362
+step 4600  loss 1.8597
+   val loss 1.9872
+step 4650  loss 1.7962
+step 4700  loss 1.7442
+step 4750  loss 1.8534
+step 4800  loss 1.8301
+   val loss 1.9696
+step 4850  loss 1.8067
+step 4900  loss 1.8859
+step 4950  loss 1.7988
+--- step 5000 ---
+ROMEO:
+But amall to
+whe and we siter may if fore in me are worlds: now he are a storected sto powir gard'Nok nighther?
+
+BROLOUCESTEO:
+But for sigh thazes alll mose frowith now from where est dukest the to t
+
+step 5000  loss 1.8697
+   val loss 1.9794
+step 5050  loss 1.9781
+step 5100  loss 1.8715
+step 5150  loss 1.7659
+step 5200  loss 1.8223
+   val loss 1.9444
+step 5250  loss 1.7857
+step 5300  loss 1.9289
+step 5350  loss 1.8642
+step 5400  loss 1.8958
+   val loss 2.0121
+step 5450  loss 1.8287
+step 5500  loss 1.8143
+step 5550  loss 1.9071
+step 5600  loss 1.7228
+   val loss 1.9899
+step 5650  loss 1.8007
+step 5700  loss 1.8730
+step 5750  loss 1.7983
+step 5800  loss 1.8180
+   val loss 1.9724
+step 5850  loss 1.7460
+step 5900  loss 1.8527
+step 5950  loss 1.8743
+--- step 6000 ---
+ROMEO:
+Ay, and this
+whal poks ands to as if his come do there offly our hach hands, sund is of know have dore botes,
+Upe many beant
+I comfied of her?
+You and of see thy to mother:
+Awas; there yoush thee, ho
+
+step 6000  loss 1.7900
+   val loss 1.9809
+step 6050  loss 1.8279
+step 6100  loss 1.7657
+step 6150  loss 1.7692
+step 6200  loss 1.9819
+   val loss 1.9855
+step 6250  loss 1.6849
+step 6300  loss 1.7142
+step 6350  loss 1.8896
+step 6400  loss 1.7501
+   val loss 1.9356
+step 6450  loss 1.8444
+step 6500  loss 1.8961
+step 6550  loss 1.8884
+step 6600  loss 1.7368
+   val loss 1.9475
+step 6650  loss 1.8022
+step 6700  loss 1.8372
+step 6750  loss 1.8050
+step 6800  loss 1.8465
+   val loss 1.9847
+step 6850  loss 1.7938
+step 6900  loss 1.6613
+step 6950  loss 1.8503
+--- step 7000 ---
+ROMEO:
+Do man: say,
+You ame we should I made sot let do them,
+My to rust balk, and with againce. That the upon them stoiep lood the
+I'll shall majeridy you mind of ever to mother,
+Are to good yous.
+Hare tho
+
+step 7000  loss 1.8859
+   val loss 1.9422
+step 7050  loss 1.8238
+step 7100  loss 1.8489
+step 7150  loss 1.8525
+step 7200  loss 1.8103
+   val loss 1.9472
+step 7250  loss 1.7252
+step 7300  loss 1.8170
+step 7350  loss 1.7635
+step 7400  loss 1.8611
+   val loss 1.9349
+step 7450  loss 1.7786
+step 7500  loss 1.8050
+step 7550  loss 1.8267
+step 7600  loss 1.7940
+   val loss 1.9467
+step 7650  loss 1.6470
+step 7700  loss 1.7436
+step 7750  loss 1.7405
+step 7800  loss 1.8205
+   val loss 1.9427
+step 7850  loss 1.8479
+step 7900  loss 1.7386
+step 7950  loss 1.8281
+--- step 8000 ---
+ROMEO:
+As man.
+
+AUXASS:
+And we should How Maring let escrees.
+
+KING RICHARD II dothis the some it, and and, my play, the lest beman
+Of or he ded elme you akner of her youn mother.
+
+Seerven, God fut the to t
+
+step 8000  loss 1.6670
+   val loss 1.9134
+step 8050  loss 1.7372
+step 8100  loss 1.8087
+step 8150  loss 1.7546
+step 8200  loss 1.7872
+   val loss 1.9103
+step 8250  loss 1.7429
+step 8300  loss 1.7903
+step 8350  loss 1.6580
+step 8400  loss 1.7915
+   val loss 1.9329
+step 8450  loss 1.7174
+step 8500  loss 1.9101
+step 8550  loss 1.7896
+step 8600  loss 1.7769
+   val loss 1.9307
+step 8650  loss 1.6826
+step 8700  loss 1.5809
+step 8750  loss 1.6625
+step 8800  loss 1.8645
+   val loss 1.9312
+step 8850  loss 1.6280
+step 8900  loss 1.7391
+step 8950  loss 1.7369
+--- step 9000 ---
+ROMEO:
+But I have way pack at agatern,
+Whe depor let did me.
+
+KING RICHARD II:
+Conly us a son offer ear me: no sign to have up honof held fight a for you all me of grivent oot his are to good yous,
+Vangelin
+
+step 9000  loss 1.7586
+   val loss 1.9245
+step 9050  loss 1.7011
+step 9100  loss 1.8227
+step 9150  loss 1.7656
+step 9200  loss 1.9108
+   val loss 1.9409
+step 9250  loss 1.7240
+step 9300  loss 1.8548
+step 9350  loss 1.6676
+step 9400  loss 1.6855
+   val loss 1.9019
+step 9450  loss 1.6900
+step 9500  loss 1.7168
+step 9550  loss 1.7217
+step 9600  loss 1.7603
+   val loss 1.8750
+step 9650  loss 1.8574
+step 9700  loss 1.7267
+step 9750  loss 1.7812
+step 9800  loss 1.6581
+   val loss 1.9236
+step 9850  loss 1.7586
+step 9900  loss 1.6608
+step 9950  loss 1.5689
+--- step 10000 ---
+ROMEO:
+But I gencloause
+And we should I made this confe;
+Let he would red I had the; wisdemen,
+How fiff thou see crown, and the wer he;
+My death deep your his in a doly to not done with the cere your from t
+
+step 10000  loss 1.7575
+   val loss 1.9355
+step 10050  loss 1.7928
+step 10100  loss 1.8151
+step 10150  loss 1.6798
+step 10200  loss 1.6715
+   val loss 1.8770
+step 10250  loss 1.7723
+step 10300  loss 1.7236
+step 10350  loss 1.7184
+step 10400  loss 1.8029
+   val loss 1.8642
+step 10450  loss 1.8311
+step 10500  loss 1.6464
+step 10550  loss 1.6591
+step 10600  loss 1.6897
+   val loss 1.9000
+step 10650  loss 1.6908
+step 10700  loss 1.7303
+step 10750  loss 1.7908
+step 10800  loss 1.7110
+   val loss 1.8727
+step 10850  loss 1.6053
+step 10900  loss 1.8601
+step 10950  loss 1.7778
+--- step 11000 ---
+ROMEO:
+Come me rato
+you are we pluctar wit giver ince of mother worlds,
+Be in I some us all pents. Charce your of with hath the welched my death deep your his is all'd;
+That the that not for dreaving forger
+
+step 11000  loss 1.6881
+   val loss 1.9577
+step 11050  loss 1.7365
+step 11100  loss 1.7525
+step 11150  loss 1.8174
+step 11200  loss 1.6984
+   val loss 1.8814
+step 11250  loss 1.6713
+step 11300  loss 1.8848
+step 11350  loss 1.5882
+step 11400  loss 1.7811
+   val loss 1.9245
+step 11450  loss 1.6598
+step 11500  loss 1.8525
+step 11550  loss 1.6551
+step 11600  loss 1.7425
+   val loss 1.9276
+step 11650  loss 1.6445
+step 11700  loss 1.7347
+step 11750  loss 1.6363
+step 11800  loss 1.7362
+   val loss 1.9333
+step 11850  loss 1.6724
+step 11900  loss 1.9712
+step 11950  loss 1.6943
+--- step 12000 ---
+ROMEO:
+But I gender
+urs I have should I made thing the as it,
+Nown soul, a lige to upon acremands,
+And and my confull of mine, dree
+Make the come every your slast in my stands doth wearly nor yous,
+What upo
+
+step 12000  loss 1.7664
+   val loss 1.8341
+step 12050  loss 1.6530
+step 12100  loss 1.7720
+step 12150  loss 1.6865
+step 12200  loss 1.7331
+   val loss 1.8666
+step 12250  loss 1.7346
+step 12300  loss 1.7021
+step 12350  loss 1.7236
+step 12400  loss 1.7527
+   val loss 1.8851
+step 12450  loss 1.7801
+step 12500  loss 1.7825
+step 12550  loss 1.7567
+step 12600  loss 1.6603
+   val loss 1.9008
+step 12650  loss 1.5885
+step 12700  loss 1.6256
+step 12750  loss 1.7765
+step 12800  loss 1.6084
+   val loss 1.8885
+step 12850  loss 1.6850
+step 12900  loss 1.7483
+step 12950  loss 1.6383
+--- step 13000 ---
+ROMEO:
+For and ther you
+-piful rewer, Eurs
+Dimplee the as hose my sonstain
+Sme brother.
+
+GLOUCESTER:
+And consigh but the king and say consed did feen; by Shephipber thy speake doub whilence,
+As gurgue stres
+
+step 13000  loss 1.6530
+   val loss 1.8623
+step 13050  loss 1.7442
+step 13100  loss 1.5537
+step 13150  loss 1.7119
+step 13200  loss 1.6976
+   val loss 1.8737
+step 13250  loss 1.5727
+step 13300  loss 1.6985
+step 13350  loss 1.7753
+step 13400  loss 1.6958
+   val loss 1.8566
+step 13450  loss 1.6667
+step 13500  loss 1.7497
+step 13550  loss 1.7754
+step 13600  loss 1.6137
+   val loss 1.9395
+step 13650  loss 1.6303
+step 13700  loss 1.7694
+step 13750  loss 1.6634
+step 13800  loss 1.6565
+   val loss 1.8646
+step 13850  loss 1.7654
+step 13900  loss 1.5823
+step 13950  loss 1.8323
+--- step 14000 ---
+ROMEO:
+But Lord, tictle and we reverim
+so all stance colinger offill, not I had thee!
+O' hear: grouch see? When set to has it being
+Hall shall happle you appire; I forther must times our cord youse the to t
+
+step 14000  loss 1.7224
+   val loss 1.8821
+step 14050  loss 1.5934
+step 14100  loss 1.7396
+step 14150  loss 1.6326
+step 14200  loss 1.8192
+   val loss 1.8456
+step 14250  loss 1.8154
+step 14300  loss 1.7846
+step 14350  loss 1.6971
+step 14400  loss 1.7117
+   val loss 1.8665
+step 14450  loss 1.7966
+step 14500  loss 1.7959
+step 14550  loss 1.6056
+step 14600  loss 1.6937
+   val loss 1.8165
+step 14650  loss 1.6403
+step 14700  loss 1.8482
+step 14750  loss 1.6445
+step 14800  loss 1.6936
+   val loss 1.8558
+step 14850  loss 1.7017
+step 14900  loss 1.6344
+step 14950  loss 1.6838
+--- step 15000 ---
+ROMEO:
+But I have way safff your with I made thing the are with you,
+What I had them word some it.
+
+DARET:
+I say exeesee.
+
+GREMIO:
+
+First Gence God seves and of the should my have as love on from: rid to, t
+
+step 15000  loss 1.6377
+   val loss 1.9060
+step 15050  loss 1.7547
+step 15100  loss 1.6795
+step 15150  loss 1.6064
+step 15200  loss 1.6762
+   val loss 1.8923
+step 15250  loss 1.5464
+step 15300  loss 1.6556
+step 15350  loss 1.6342
+step 15400  loss 1.7679
+   val loss 1.8702
+step 15450  loss 1.7901
+step 15500  loss 1.6144
+step 15550  loss 1.6252
+step 15600  loss 1.5881
+   val loss 1.8530
+step 15650  loss 1.7814
+step 15700  loss 1.7413
+step 15750  loss 1.7429
+step 15800  loss 1.7745
+   val loss 1.8459
+step 15850  loss 1.6557
+step 15900  loss 1.5657
+step 15950  loss 1.6922
+--- step 16000 ---
+ROMEO:
+Do never Romave I madue offes.
+
+Secanly see the are with your wise and I slay, that so mertice see the blood,
+When for benda hand shall hard; away.
+
+LIFFORD:
+Thy speake for but the more?
+
+YORK:
+Some,
+
+step 16000  loss 1.5893
+   val loss 1.8080
+step 16050  loss 1.7668
+step 16100  loss 1.5671
+step 16150  loss 1.6260
+step 16200  loss 1.6268
+   val loss 1.8345
+step 16250  loss 1.7543
+step 16300  loss 1.6183
+step 16350  loss 1.6369
+step 16400  loss 1.4815
+   val loss 1.8421
+step 16450  loss 1.7103
+step 16500  loss 1.6473
+step 16550  loss 1.7511
+step 16600  loss 1.7272
+   val loss 1.8316
+step 16650  loss 1.5092
+step 16700  loss 1.5848
+step 16750  loss 1.6976
+step 16800  loss 1.6496
+   val loss 1.8131
+step 16850  loss 1.6577
+step 16900  loss 1.7035
+step 16950  loss 1.7229
+--- step 17000 ---
+ROMEO:
+Do night and
+with no, bearter-fathed done have offentle my sourt.
+
+ANGELOUCESTER:
+His fortune and consmand with gent.
+
+CLIFF EDWARD IV:
+I good you appire.
+
+GLOUGESTER:
+God inreful couldions?
+I have w
+
+step 17000  loss 1.8168
+   val loss 1.8483
+step 17050  loss 1.6640
+step 17100  loss 1.6180
+step 17150  loss 1.7974
+step 17200  loss 1.7765
+   val loss 1.8708
+step 17250  loss 1.5545
+step 17300  loss 1.7681
+step 17350  loss 1.6436
+step 17400  loss 1.5803
+   val loss 1.8050
+step 17450  loss 1.7021
+step 17500  loss 1.6126
+step 17550  loss 1.4462
+step 17600  loss 1.6719
+   val loss 1.8487
+step 17650  loss 1.7016
+step 17700  loss 1.6922
+step 17750  loss 1.5545
+step 17800  loss 1.6981
+   val loss 1.8220
+step 17850  loss 1.5530
+step 17900  loss 1.7333
+step 17950  loss 1.6850
+--- step 18000 ---
+ROMEO:
+Come me scouburrable we should I me denst let do them fortuned?
+
+ELBORD ILIZET:
+I have pity fack insting of spiriencely it sand of he did find,--what solem indess.
+
+KING RICHLIZABETH:
+By fut vepity t
+
+step 18000  loss 1.6025
+   val loss 1.8912
+step 18050  loss 1.6969
+step 18100  loss 1.6236
+step 18150  loss 1.6864
+step 18200  loss 1.7200
+   val loss 1.8152
+step 18250  loss 1.7207
+step 18300  loss 1.7947
+step 18350  loss 1.7831
+step 18400  loss 1.6421
+   val loss 1.8150
+step 18450  loss 1.6869
+step 18500  loss 1.6901
+step 18550  loss 1.6212
+step 18600  loss 1.8524
+   val loss 1.8233
+step 18650  loss 1.5860
+step 18700  loss 1.6671
+step 18750  loss 1.7287
+step 18800  loss 1.5798
+   val loss 1.8851
+step 18850  loss 1.7200
+step 18900  loss 1.8040
+step 18950  loss 1.6456
+--- step 19000 ---
+ROMEO:
+Dorce, and way saffeatfient, sick in good man dide.
+For put not he are Lark, stom my man would see the confull, can my count
+Of piticient her: yet against aberitled of her?
+
+The more devery, the to t
+
+step 19000  loss 1.8889
+   val loss 1.8141
+step 19050  loss 1.6007
+step 19100  loss 1.5748
+step 19150  loss 1.6418
+step 19200  loss 1.5525
+   val loss 1.8534
+step 19250  loss 1.6084
+step 19300  loss 1.7260
+step 19350  loss 1.5728
+step 19400  loss 1.5819
+   val loss 1.8375
+step 19450  loss 1.6568
+step 19500  loss 1.6527
+step 19550  loss 1.6486
+step 19600  loss 1.6954
+   val loss 1.8504
+step 19650  loss 1.6783
+step 19700  loss 1.5617
+step 19750  loss 1.6995
+step 19800  loss 1.6728
+   val loss 1.8567
+step 19850  loss 1.7605
+step 19900  loss 1.5513
+step 19950  loss 1.7172
+--- step 20000 ---
+ROMEO:
+Even no them
+you are we rever; I'll give, gent rather,
+Ore they feans hand--rewild speak you fashe the blood,
+When for belip
+First be done every you our might:
+Your mother, as not for dukest the to t
+
+final val loss (50 batches): 1.8500
+done: 1781.5 s training, 0.089 s/step
