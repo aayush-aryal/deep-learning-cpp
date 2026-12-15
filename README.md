@@ -1,83 +1,190 @@
-# Deep Learning Engine in C++
+# A Small Language Model from Scratch (C++ and Rust)
 
-A deep learning framework built entirely from scratch in C++, including reverse mode automatic differentiation, tensor operations such as matmul and broadcasting, a small neural network module system, an optimizer, and a data loader for MNIST. No PyTorch, no TensorFlow, no external machine learning libraries. Just C++17 and the standard library.
+A deep learning framework written from scratch in C++, used to build and train a small GPT-style language model on Shakespeare. No PyTorch, no math libraries: tensors, automatic differentiation, every transformer layer, the optimizer and training loop are all hand-written. A C API exposes the engine, and a Rust command-line tool drives training and text generation.
 
-## What This Project Does
-
-This engine implements the core machinery that frameworks like PyTorch are built on, written by hand to understand exactly how it works underneath.
-
-It includes:
-
-- A Tensor class that supports matrix multiplication, broadcasting addition, and elementwise operations such as ReLU
-- A reverse mode automatic differentiation engine. Every operation builds a node in a computation graph, and calling backward on a final tensor triggers a topological sort instead of dfs in order to prevent stack overflow for large neural networks, followed by execution of each node in the correct dependency order, accumulating gradients along the way
-- A small neural network module system, with a shared Module interface and implementations for the Linear and ReLU layers, plus a Sequential container that chains modules together and collects their parameters automatically
-- Softmax combined with cross entropy loss, implemented as a single fused operation for numerical stability and a clean gradient through (pred-target)
-- He initialization for weights, which keeps ReLU activations healthy during training and avoids the dying neuron problem that comes from naive random initialization
-- A basic SGD optimizer that updates parameters using their accumulated gradients and learning rate
-- A CSV based data loader for MNIST that handles shuffling, batching, and one hot encoding of labels
-- An end to end training loop that trains a small multilayer perceptron on the full MNIST training set and evaluates it on a held out test set
-
-## Architecture
-
-Everything in this engine is built around the Tensor class. Tensors own their own data as a flat vector for a more cache friendly memory layout rather than nested vectors that would require excessive memory lookups. Every tensor that participates in training is wrapped in a shared_ptr, which allows backward nodes to safely hold references to the tensors that created them without ever copying data they should not own.
-
-When an operation like matmul or add is called on tensors that require gradients, the operation builds a backward node and attaches it to the resulting tensor. These backward nodes form a graph that mirrors the forward computation. Calling backward on the final output walks this graph in reverse, using a queue based topological sort to make sure every node only runs after all of its dependents have already contributed their gradient.
-
-The neural network layer on top of this follows the same pattern used by real frameworks. A Module is anything with a forward method and a parameters method. Linear owns its own weight and bias tensors and updates them during training. ReLU has no learnable parameters of its own. It simply gates gradient flow based on which values were positive during the forward pass. Sequential chains any list of modules together and flattens all of their parameters into a single list that the optimizer can update.
-
-## Results
-
-After training a three layer network with 128 hidden units and 64 hidden units on the full MNIST training set of 60000 images, the model reaches roughly 89 percent accuracy on a held out test set of 10000 images. Training accuracy and test accuracy stay close to each other throughout training, which means the model is generalizing reasonably well rather than memorizing the training set.
-
-Test accuracy starts around **91%** after the first epoch and climbs steadily climbs to **97%** as training continues.
-
-![MNIST Training Results](assets/initial.png)
-![MNIST Training Results](assets/final.png)
-
-## Building and Running
-
-This project uses CMake and requires a C++17 compiler.
+Senior project, Computer Science, Luther College.
 
 ```
-mkdir build
-cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-make
-./run_engine
+ROMEO:
+But I have tave I lie?
+
+LEONTES:
+Pompey, but more.
+
+Second Murderer:
+I am thousand still with admired shall heard
 ```
 
-Building in release mode matters quite a bit here, since the matrix multiplication is a straightforward triple nested loop rather than a heavily optimized routine. An unoptimized debug build will be noticeably slower on the full MNIST dataset.
+_Output of the largest model (612K parameters) after 20,000 training steps._
 
-To train on MNIST yourself, download mnist_train.csv and mnist_test.csv and update the file paths inside main.cpp to point to wherever you saved them.
+---
 
-## What I Learned Building This
+## What it does
 
-A large part of this project was learning C++ memory ownership the hard way. Early on, backward nodes were storing copies of tensors instead of references to the originals, which meant gradients were silently accumulating on throwaway copies instead of the real parameters. Switching to shared_from_this fixed this, but introduced its own chain of consequences, since a const method returns a const shared pointer, which then required const correctness to propagate through backward node constructors and every getter they touched.
+The model is a **character-level language model**: given some text, it predicts the next character, one at a time. Trained on [Tiny Shakespeare](https://github.com/karpathy/char-rnn) (about 1.1 million characters, 65 distinct characters), it learns to write text that looks like a Shakespeare play, with speaker names, line breaks and mostly real words, without understanding meaning.
 
-Another major lesson came from training instability on the softmax cross entropy loss. The first few attempts exploded into NaN or got stuck outputting the same prediction for every input. Part of this came from dying ReLU units combined with weight initialization that was simply too large for the network to recover from. Switching to He initialization, where weights are drawn from a normal distribution scaled by the number of incoming connections, fixed that piece and made training noticeably more stable.
+## Features
 
-The instability did not fully go away though, and the real remaining cause turned out to be an incorrect transpose inside the matmul backward pass. This one was especially hard to catch because it only showed up once softmax and cross entropy loss were added. Simpler tests using plain Linear layers and Sequential with mean squared error loss never exposed it, and the loss in those early softmax tests still appeared to go down, which made the gradients look correct even though they were not. It took a lot more careful checking before the transpose logic was actually fixed.
+**Engine (C++)**
 
-A separate and much trickier bug only showed up at larger batch sizes, where the program would segfault for no obvious reason. Batch size of one always worked fine, which ruled out a lot of the usual suspects. The actual cause was incorrect gradient accumulation during the backward pass for broadcasting, since broadcasting needs gradients summed across the batch dimension in a way that ordinary elementwise addition does not. Once that was handled correctly, training at any batch size became stable.
+- N-dimensional strided tensors with broadcasting
+- Reverse-mode automatic differentiation (each op records a backward node; gradients accumulate)
+- Ops: add, multiply, matmul (batched), ReLU, sum/max along an axis, softmax (numerically stable), reshape, permute/transpose, gather
+- Every op's gradient verified against finite differences
 
-## Future Work
+**Model**
 
-- An Adam optimizer to replace or supplement plain SGD
-- A proper gradient checking utility
-- Faster matrix multiplication using cache blocking instead of the current naive triple loop
-- Convolutional layers for image specific architectures
-- Saving and loading trained weights to disk
-- A learning rate schedule that decays over the course of training
+- Token embedding and sinusoidal positional encoding
+- Pre-norm transformer blocks: LayerNorm → causal multi-head self-attention → residual → LayerNorm → feed-forward (D → 4D → D, ReLU) → residual
+- Final LayerNorm and a linear head over the vocabulary
+- Cross-entropy loss (stable log-softmax) and the Adam optimizer
+- Sampling with temperature and a fixed seed
+- Binary checkpoints (config, vocabulary and weights)
 
-## Project Structure
+**Interfaces**
 
+- C API with opaque handles and error reporting (`capi.h`)
+- Rust bindings and CLI: training with warmup and cosine learning-rate decay, logging, checkpointing and sampling
+
+## How it is organized
+
+| Layer        | Role                                 | Main files                                                                                                                            |
+| ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| C++ engine   | Tensors, autograd, ops               | `Tensor.*`, `*Backward.*`, `utility.*`                                                                                                |
+| C++ model    | Transformer layers and LM            | `nn/` (`Embedding`, `PositionalEncoding`, `LayerNorm`, `MultiHeadAttention`, `FeedForwardBlock`, `TransformerBlock`, `TransformerLM`) |
+| C++ training | Optimizer, data, sampling, saving    | `Adam.*`, `Tokenizer.*`, `TextDataset.*`, `Generate.*`, `Checkpoint.*`                                                                |
+| C API        | Stable interface for other languages | `capi.h`, `capi.cpp`                                                                                                                  |
+| Rust         | Safe wrapper and CLI                 | `bindings/rust/src/ffi.rs`, `lm.rs`, `main.rs`, `build.rs`                                                                            |
+| Tools        | Loss-curve plots                     | `plot_losses.py`                                                                                                                      |
+
+## Requirements
+
+- CMake and a C++17 compiler (Clang or GCC)
+- Rust and Cargo
+- Python 3 with matplotlib (only for plotting)
+
+`build.rs` links against `libc++`, which is right for macOS. On Linux, change `dylib=c++` to `dylib=stdc++`.
+
+## Build
+
+```bash
+# C++ engine and static library (from the project root)
+mkdir -p build-release && cd build-release
+cmake -DCMAKE_BUILD_TYPE=Release ..
+make -j8
+cd ..
+
+# Rust CLI (links build-release/libdl_capi.a)
+cd bindings/rust
+cargo build --release
 ```
-include/             Header files for Tensor, Module, autograd nodes, and the data loader
-src/Tensor.cpp        Core tensor operations and backward graph construction
-src/autograd/ops/     Backward node implementations for each operation
-src/nn/                Linear, ReLU, and Sequential module implementations
-src/SGD.cpp            The optimizer
-src/Dataloader.cpp     CSV parsing, batching, and shuffling for MNIST
-src/utility.cpp        Accuracy calculation
-main.cpp               Test blocks for individual components and the full MNIST training loop
+
+Always build in Release mode. A debug build is about 9× slower.
+
+Running `./build-release/run_engine` with no arguments runs the C++ test suite, including the gradient checks.
+
+## Usage
+
+All commands run from `bindings/rust`. Put your training text there as `input.txt`, or pass any path.
+
+### Train
+
+```bash
+cargo run --release -- train <text file> <steps> <size>
 ```
+
+```bash
+cargo run --release -- train input.txt 20000 medium
+```
+
+| Size     | d_model | Heads | Layers | Feed-forward | Parameters (Shakespeare) |
+| -------- | ------- | ----- | ------ | ------------ | ------------------------ |
+| `small`  | 32      | 2     | 2      | 128          | 29,697                   |
+| `medium` | 64      | 4     | 3      | 256          | 158,465                  |
+| `large`  | 128     | 4     | 3      | 512          | 611,777                  |
+
+All sizes use a 32-character context, batch size 16 and peak learning rate 2e-3 with 200 warmup steps and cosine decay to 10%.
+
+Each run writes to `runs/<size>/`:
+
+- `log.txt`: everything printed during training (loss every 50 steps, test loss every 200, a sample every 1,000 steps, final test loss and time per step)
+- `loss.csv`: `step,train_loss,val_loss`
+- `model.bin`: the trained checkpoint
+
+Rerunning a size overwrites its folder, so copy results you want to keep.
+
+The three sizes use one CPU core each and can train in parallel in separate terminals.
+
+### Generate
+
+```bash
+cargo run --release -- generate <model.bin> "<prompt>"
+```
+
+```bash
+cargo run --release -- generate runs/medium/model.bin "ROMEO:"
+```
+
+This prints 300 characters at temperatures 0.2, 0.8 and 1.0 (seed 42) and saves them to `runs/medium/model_samples.txt`. Low temperatures repeat themselves; high temperatures invent more words. 0.8 works best.
+
+### Plot loss curves
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install matplotlib
+python3 plot_losses.py runs
+```
+
+This saves `runs/<size>/loss_curve.png` for each model and `runs/compare_test_loss.png` comparing them.
+
+### Training on your own text
+
+Any text file works. The tokenizer builds its character set from the file, and the vocabulary is stored in the checkpoint. Some things to keep in mind:
+
+- **Prompts must only use characters that appear in the training file**, or encoding fails. The samples printed during training use the prompt `ROMEO:`, so change it in `main.rs` (or add a prompt argument) for text that lacks those characters.
+- **Prefer plain ASCII.** The tokenizer works on bytes, so multi-byte UTF-8 characters are split up.
+- **Use enough text.** About 1 MB or more works well; small files are memorized.
+
+## Results (Tiny Shakespeare, 20,000 steps)
+
+| Model  | Parameters | Test loss | Time / step\* | Training time\* |
+| ------ | ---------- | --------- | ------------- | --------------- |
+| Small  | 29,697     | 1.85      | 0.089 s       | 30 min          |
+| Medium | 158,465    | 1.68      | 0.247 s       | 82 min          |
+| Large  | 611,777    | 1.60      | 0.515 s       | 2.9 h           |
+
+\*All three trained at the same time on one laptop, one CPU core each. Medium alone runs at 0.194 s/step.
+
+Random guessing gives a loss of ln(65) ≈ 4.17. For reference, nanoGPT's PyTorch character-level Shakespeare model (about 10M parameters, 256-character context, trained on a GPU) reaches 1.47.
+
+## Performance work
+
+| Change                                                                                | Speedup |
+| ------------------------------------------------------------------------------------- | ------- |
+| Release build (compiler optimizations)                                                | ~9×     |
+| Pass index vectors by const reference instead of copying them on every element access | ~3.8×   |
+| Reorder matmul loops (i-k-j) so memory is read in order                               | ~1.4×   |
+
+A 20,000-step run of the medium model went from about 5.8 hours to about 65 minutes. Gradient checks were re-run after every change.
+
+## Verification
+
+Every differentiable op, and the full model, is tested with **gradient checking**: each parameter is nudged up and down, the change in loss is measured by central differences in double precision, and the result is compared with the engine's analytic gradient. A separate test confirms the causal mask works: changing a later character never changes the output at an earlier position.
+
+## Limitations
+
+- Runs on a single CPU core; no GPU support
+- Character-level with a 32-character context
+- Learns spelling, format and style, not meaning
+
+## Future work
+
+- Grow the Rust side into a full deep learning library, with tensors and autograd usable directly from Rust
+- CUDA support for GPU training
+- Multi-core CPU support (OpenMP)
+
+## Acknowledgments
+
+- Tiny Shakespeare dataset from Andrej Karpathy's [char-rnn](https://github.com/karpathy/char-rnn)
+- Architecture follows _Attention Is All You Need_ (Vaswani et al., 2017) in the decoder-only, pre-norm form used by GPT-2
+- [Advisor name], Luther College Computer Science
