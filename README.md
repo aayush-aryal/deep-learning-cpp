@@ -187,4 +187,3 @@ Every differentiable op, and the full model, is tested with **gradient checking*
 
 - Tiny Shakespeare dataset from Andrej Karpathy's [char-rnn](https://github.com/karpathy/char-rnn)
 - Architecture follows _Attention Is All You Need_ (Vaswani et al., 2017) in the decoder-only, pre-norm form used by GPT-2
-- [Advisor name], Luther College Computer Science
